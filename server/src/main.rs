@@ -133,7 +133,8 @@ async fn main() {
     let (db_path, public_dir) = resolve_paths();
     let mut conn = Connection::open(&db_path).expect("Gagal membuka game.db");
     let init_sql = include_str!("../../migrations/01_init.sql");
-    conn.execute_batch(init_sql).expect("Gagal menjalankan migrasi SQLite");
+    conn.execute_batch(init_sql)
+        .expect("Gagal menjalankan migrasi SQLite");
     migrate_passwords(&mut conn).expect("Gagal menjalankan migrasi kata sandi");
 
     let state = Arc::new(AppState {
